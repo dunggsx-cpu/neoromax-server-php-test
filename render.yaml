@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: server-php-app
+    env: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: BUCKET
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: STORAGE_PATH
+        sync: false
+      - key: VOICE_ID
+        sync: false
+      - key: MODEL_ID
+        sync: false

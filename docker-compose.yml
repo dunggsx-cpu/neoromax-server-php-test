@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  app:
+    build: .
+    container_name: neuromax-php
+    ports:
+      - "8080:80"
+    # Load environment for server (Dotenv also loads .env from project root)
+    env_file:
+      - .env
+    # Persist runtime data & allow you to drop/replace assets without rebuilding
+    volumes:
+      - ./storage:/var/www/html/storage
+      - ./background-audio:/var/www/html/background-audio
+      - ./effects-audio:/var/www/html/effects-audio
+      - ./intro-outro-audio:/var/www/html/intro-outro-audio
+    restart: unless-stopped
