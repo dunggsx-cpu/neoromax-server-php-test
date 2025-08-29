@@ -25,7 +25,7 @@ if ($method === 'OPTIONS') {
 
 try {
     if ($uri === '/health') {
-        Response::json(['status' => 'ok']);
+        Response::json(['status' => 'ok done']);
     } elseif ($uri === '/api/process' && $method === 'POST') {
         $controller = new ProcessController();
         $controller->process();
